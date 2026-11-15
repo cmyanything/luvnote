@@ -11,7 +11,8 @@ export interface ThemeConfig {
   name: string;
   title: string;
   category: string;
-  occasion?: 'birthday' | 'anniversary' | 'festival';
+  /** makeup = ง้อ / คืนดี cards (no age field). */
+  occasion?: 'birthday' | 'anniversary' | 'festival' | 'makeup';
   /** Extra Google Fonts families for the editor page, e.g. 'Dancing+Script:wght@600;700'. */
   editorFonts?: string;
   /** Couple theme (Loy Together): a face photo for each person, free card plus a paid premium tier. */

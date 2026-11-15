@@ -69,7 +69,7 @@ for (const theme of themes.filter((t) => !t.couple)) {
     await fillRequired(page, !!theme.noSecret);
     if (theme.occasion === 'anniversary')
       await page.getByLabel('วันที่เราเริ่มคบกัน').fill('2022-06-14');
-    else if (theme.occasion !== 'festival')
+    else if (theme.occasion !== 'festival' && theme.occasion !== 'makeup')
       await page.getByLabel('ครบกี่ปี').fill('25');
     await page.locator('#file').setInputFiles(photo);
     await expect(page.locator('#pc')).toHaveText('1');
@@ -134,7 +134,7 @@ for (const theme of themes.filter((t) => !t.couple)) {
         to: 'น้องพลอย 💗',
         from: 'พี่ต้นข้าว',
         age:
-          theme.occasion === 'anniversary' || theme.occasion === 'festival'
+          theme.occasion === 'anniversary' || theme.occasion === 'festival' || theme.occasion === 'makeup'
             ? null
             : 25,
         ...(theme.occasion === 'anniversary'

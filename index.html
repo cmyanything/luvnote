@@ -881,6 +881,7 @@ main{padding-bottom:84px!important}
   <p class="in-skip">แตะเพื่อเข้าสู่เว็บ</p>
 </div>
 <script>(function(){var s=false;try{s=sessionStorage.getItem("ln_intro")==="1";}catch(e){}
+if(!s&&/[?&]card=/.test(location.search))s=true;
 if(s||matchMedia("(prefers-reduced-motion: reduce)").matches){document.getElementById("intro").remove();}else{document.documentElement.classList.add("intro-on");}})();</script>
 <header class="head">
   <svg class="deco ribbon-l" viewBox="0 0 120 90" aria-hidden="true"><path d="M0 8c30 4 52 20 70 52M0 30c22 2 38 14 50 36M0 56c12 0 22 8 28 22M18 0c4 24 16 40 40 52M48 0c0 18 10 32 30 40"/></svg>
@@ -1292,6 +1293,11 @@ document.addEventListener("keydown",function(e){
 scrim.addEventListener("click",function(){closeSheet();});
 $("#sheetX").addEventListener("click",function(){closeSheet();});
 window.addEventListener("popstate",function(){if(openId)closeSheet(true);});
+/* deep link: luvnote.fun/?card=<id> opens that card's detail sheet */
+(function(){var q=null;try{q=new URLSearchParams(location.search).get("card");}catch(e){}
+  if(!q||!CARDS.some(function(x){return x.id===q;}))return;
+  try{history.replaceState(history.state,"",location.pathname+location.hash);}catch(e){}
+  setTimeout(function(){openSheet(q);},350);})();
 
 /* swipe down to close on phones */
 (function(){var y0=null,dy=0;
